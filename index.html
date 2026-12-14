@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Comercial — Mundo Empreendedor</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B1423">
+<meta name="description" content="Playbook Comercial do Mundo Empreendedor: a operação do funil etapa por etapa — objetivo, gatilho de passagem, ações, cadência de contato e motivos de perda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--amber:#E8A33D;--red:#F0A3A3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:18px 0 8px;max-width:760px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.danger{background:transparent;border:1px solid rgba(232,120,120,.5);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:24px}
+.card h2{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800}
+.saved-list{display:grid;gap:12px;margin-top:18px}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:16px 18px;flex-wrap:wrap}
+.saved b{font-size:16px;overflow-wrap:anywhere}
+.saved .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.saved .ops{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--muted);line-height:1.6;margin-top:14px}
+.meta-fields{display:grid;grid-template-columns:1.4fr 1fr 200px;gap:16px;margin-top:26px}
+@media(max-width:860px){.meta-fields{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45}
+input,textarea,select{width:100%;min-width:0;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:12px 14px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+select option{background:var(--navy);color:var(--off)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-light)}
+input::placeholder,textarea::placeholder{color:#6E7C93}
+.saved-note{color:var(--muted);font-size:12.5px;margin-top:10px;min-height:17px}
+.hint{color:var(--muted);line-height:1.65;margin-top:14px;font-size:14.5px;max-width:860px}
+.hint b{color:var(--amber)}
+/* faixa do funil */
+.funil-strip{display:flex;gap:8px;margin-top:26px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.chip{flex:1 0 132px;background:rgba(23,75,222,.14);border:1px solid rgba(127,166,255,.35);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--off);font-family:inherit;min-width:0}
+.chip:hover{border-color:var(--blue-light)}
+.chip .num{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue-light)}
+.chip .nome{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.5px;margin-top:3px;overflow-wrap:anywhere;line-height:1.3}
+.chip .pct{color:var(--muted);font-size:12px;margin-top:5px}
+.chip .bar{height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:6px;overflow:hidden}
+.chip .bar i{display:block;height:100%;background:var(--blue-light);border-radius:2px}
+/* colunas de etapas */
+.board{display:flex;gap:16px;margin-top:18px;overflow-x:auto;padding-bottom:14px;align-items:flex-start;scrollbar-width:thin}
+.stage{flex:0 0 392px;max-width:392px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:20px;padding:22px;min-width:0}
+.stage-head{display:flex;align-items:flex-start;gap:10px}
+.stage-num{flex-shrink:0;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.stage-name{flex:1;min-width:0}
+.stage-name input{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;padding:8px 10px}
+.stage-ops{display:flex;gap:2px;flex-shrink:0}
+.icon-btn{background:none;border:1px solid rgba(217,222,229,.25);border-radius:9px;cursor:pointer;color:var(--muted);font-size:15px;line-height:1;padding:7px 9px}
+.icon-btn:hover{color:var(--off);border-color:var(--blue-light)}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
+.stage-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:420px){.stage-meta{grid-template-columns:1fr}}
+.stage-progress{margin-top:16px}
+.stage-progress .lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stage-progress .bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:6px;overflow:hidden}
+.stage-progress .bar i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .25s}
+/* blocos */
+.block{border:1px solid rgba(217,222,229,.15);border-radius:16px;margin-top:14px;background:rgba(11,20,35,.35);overflow:hidden}
+.block.gatilho{border-color:rgba(232,163,61,.5);background:rgba(232,163,61,.05)}
+.block.perda{border-color:rgba(232,120,120,.4);background:rgba(232,120,120,.04)}
+.block-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;color:var(--off);font-family:inherit;text-align:left;padding:15px 16px}
+.block-head .bnum{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:rgba(23,75,222,.3);border:1px solid rgba(127,166,255,.45);color:var(--blue-light);font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.block.gatilho .bnum{background:rgba(232,163,61,.18);border-color:rgba(232,163,61,.55);color:var(--amber)}
+.block.perda .bnum{background:rgba(232,120,120,.14);border-color:rgba(232,120,120,.5);color:var(--red)}
+.block-head h3{flex:1;font-family:'Montserrat',sans-serif;font-size:15.5px;font-weight:800;line-height:1.3;min-width:0}
+.block-head h3 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+.block.gatilho h3 em{color:var(--amber)} .block.perda h3 em{color:var(--red)}
+.block-head .chev{color:var(--muted);font-size:14px;flex-shrink:0;transition:transform .2s}
+.block.closed .chev{transform:rotate(-90deg)}
+.block-body{padding:0 16px 16px}
+.block.closed .block-body{display:none}
+.guia{color:var(--muted);font-size:13.5px;line-height:1.6}
+.block-body label{margin-top:14px}
+.block-body textarea{min-height:76px}
+/* listas editáveis */
+.itens{list-style:none;margin-top:12px;display:grid;gap:9px}
+.item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(217,222,229,.14);border-radius:12px;padding:6px 8px 6px 12px}
+.item input{margin:0;background:transparent;border:none;padding:7px 2px;font-size:15px}
+.item input:focus{border:none}
+.remove{background:none;border:none;cursor:pointer;color:var(--muted);font-size:17px;line-height:1;padding:6px;flex-shrink:0}
+.remove:hover{color:var(--red)}
+.add-row{display:flex;gap:9px;margin-top:12px}
+.add-row input{margin:0}
+.add-row button{flex-shrink:0}
+.sem-itens{color:#6E7C93;font-size:13.5px;margin-top:12px;font-style:italic}
+/* cadência */
+.tentativa{border:1px solid rgba(217,222,229,.16);border-radius:14px;padding:14px;margin-top:12px;background:rgba(255,255,255,.03)}
+.tent-top{display:flex;align-items:center;gap:9px}
+.tent-badge{flex-shrink:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;background:var(--blue);color:#fff;border-radius:9px;padding:6px 10px;letter-spacing:.04em}
+.tent-badge.whats{background:var(--green)}
+.tent-top select{margin:0;flex:1;padding:9px 10px;font-size:14.5px}
+.tent-grid{display:grid;grid-template-columns:1fr;gap:0}
+.cadencia-ops{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.cadencia-nota{color:var(--muted);font-size:12.5px;line-height:1.55}
+.add-stage{flex:0 0 220px;align-self:stretch;min-height:220px;border:1.5px dashed rgba(127,166,255,.45);border-radius:20px;background:transparent;color:var(--blue-light);font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;cursor:pointer;padding:24px;line-height:1.5}
+.add-stage:hover{background:rgba(23,75,222,.1)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+.hidden{display:none!important}
+footer{margin-top:52px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.06em}
+.print-head{display:none}
+@media(max-width:760px){
+  .wrap{padding:22px 14px 60px}
+  .board{flex-direction:column;overflow-x:visible}
+  .stage{flex:none;width:100%;max-width:100%}
+  .add-stage{flex:none;width:100%;min-height:0}
+  .funil-strip{flex-wrap:wrap;overflow-x:visible}
+  .chip{flex:1 1 140px}
+  .card{padding:20px}
+}
+@media print{
+  @page{size:A4 landscape;margin:11mm}
+  body{background:#fff;color:#0B1423}
+  .wrap{max-width:100%;padding:0}
+  header,.toolbar,.actions,.add-row,.remove,.icon-btn,.add-stage,.funil-strip,.hint,.saved-note,.cadencia-ops,footer .noprint,#home,.block-head .chev,.stage-progress{display:none!important}
+  #editor-view{display:block!important}
+  .print-head{display:block;margin-bottom:14px}
+  .print-head .brand{color:#0B1423;font-size:17px}
+  .print-head .rule{width:56px;height:4px;background:#174BDE;margin:8px 0;border-radius:2px}
+  .print-head .sub{color:#3A465C;font-size:12.5px}
+  h1{font-size:28px} h1 em,h2 em{color:#174BDE}
+  .lead{color:#3A465C;font-size:13.5px}
+  .ctx{color:#174BDE}
+  .meta-fields{grid-template-columns:1.4fr 1fr 200px;margin-top:14px}
+  label{color:#5A6B84}
+  input,textarea,select{background:transparent;border:none;color:#0B1423;padding:3px 2px;font-size:13.5px}
+  select{appearance:none;-webkit-appearance:none}
+  textarea{min-height:0;resize:none;overflow:visible}
+  .board{display:block;overflow:visible;padding:0}
+  .stage{max-width:100%;background:#fff;border:1.5px solid #C9D2DE;margin-top:18px;break-inside:auto;page-break-inside:auto}
+  .stage-num{background:#174BDE}
+  .stage-name input{font-size:20px;color:#0B1423}
+  .block{background:#F5F5F2;border-color:#C9D2DE;break-inside:avoid;page-break-inside:avoid}
+  .block.gatilho{background:#FDF6E9;border-color:#E8A33D}
+  .block.perda{background:#FBF1F1;border-color:#E3B7B7}
+  .block.closed .block-body{display:block}
+  .block-head{color:#0B1423;padding:12px 14px 4px;cursor:default}
+  .block-head h3 em{color:#174BDE}
+  .block.gatilho h3 em{color:#B97A14}.block.perda h3 em{color:#B23A3A}
+  .block-head .bnum{background:#EDF2FD;border-color:#174BDE;color:#174BDE}
+  .block.gatilho .bnum{background:#FDF6E9;border-color:#E8A33D;color:#B97A14}
+  .block.perda .bnum{background:#FBF1F1;border-color:#E3B7B7;color:#B23A3A}
+  .guia{color:#5A6B84}
+  .item{background:#fff;border-color:#D9DEE5}
+  .tentativa{background:#fff;border-color:#D9DEE5;break-inside:avoid}
+  .tent-badge{background:#174BDE}.tent-badge.whats{background:#177A3E}
+  .sem-itens{color:#8A97AB}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Playbook Comercial · operação do funil</div>
+  <h1>Funil sem regra é só <em>torcida</em></h1>
+  <p class="lead">O playbook é a operação do funil etapa por etapa: o objetivo de cada etapa, a regra para passar para a próxima sem queimar etapa, as ações do dia a dia, a cadência de contato com script e os motivos de perda registrados. Quem entra no time lê, entende e executa igual.</p>
+  <div class="toolbar">
+    <button class="btn" id="new-btn">+ Novo playbook</button>
+    <button class="btn ghost hidden" id="continue-btn">Continuar o atual</button>
+  </div>
+  <div class="card">
+    <h2>Playbooks salvos</h2>
+    <div class="saved-list" id="saved-list"></div>
+    <p class="empty hidden" id="saved-empty">Nenhum playbook salvo ainda. Crie o primeiro e desenhe o funil do jeito que ele funciona de verdade — etapa por etapa.</p>
+  </div>
+</section>
+
+<section id="editor-view" class="hidden">
+  <div class="print-head">
+    <div class="brand">Mundo Empreendedor</div>
+    <div class="rule"></div>
+    <div class="sub">Negócios conectados. Crescimento com direção. · Playbook Comercial</div>
+  </div>
+  <div class="ctx">Playbook Comercial</div>
+  <h1 id="editor-title">Playbook <em>Comercial</em></h1>
+
+  <div class="meta-fields">
+    <div><label for="nome-funil">Nome do funil</label><input type="text" id="nome-funil" placeholder="Ex.: Funil de novos clientes — vendas consultivas"></div>
+    <div><label for="empresa">Empresa</label><input type="text" id="empresa" placeholder="Ex.: nome da empresa"></div>
+    <div><label for="data-playbook">Data</label><input type="date" id="data-playbook"></div>
+  </div>
+  <div class="saved-note" id="saved-note">Salvamento automático ativado neste aparelho.</div>
+  <p class="hint">Regra do Mundo: <b>etapa só avança com o gatilho cumprido</b> — avançar no achismo é queimar etapa e perder a leitura do funil. Preencha os 5 blocos de cada etapa, nomeie o dono e deixe a cadência pronta: ninguém improvisa contato com cliente.</p>
+
+  <nav class="funil-strip" id="funil-strip" aria-label="Etapas do funil"></nav>
+  <div class="board" id="board"></div>
+
+  <div class="actions">
+    <button class="btn" id="pdf-btn" type="button">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats-btn" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="back-home" type="button">← Voltar aos playbooks</button>
+    <button class="btn danger" id="delete-current" type="button">Excluir este playbook</button>
+  </div>
+</section>
+
+<footer>
+  <div class="noprint">Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<script>
+"use strict";
+const ETAPAS_PADRAO=["Oportunidade","Qualificação","Reunião","Proposta","Negociação","Fechado"];
+const CANAIS=[
+ {id:"ligacao",rotulo:"Ligação",prefixo:"L"},
+ {id:"whatsapp",rotulo:"WhatsApp",prefixo:"W"},
+ {id:"email",rotulo:"E-mail",prefixo:"E"},
+ {id:"presencial",rotulo:"Presencial / visita",prefixo:"P"},
+ {id:"outro",rotulo:"Outro canal",prefixo:"C"}
+];
+const KEY="mundo.playbook-comercial.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let playbooks=load(),atualId=null,saveTimer=null;
+const fechados=new Set();
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return[];}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(playbooks));}catch(e){}}
+function atual(){return playbooks.find(p=>p.id===atualId)||null;}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function nomePlaybook(p){return String(p.nome||"").trim()||"Playbook sem nome";}
+function fmtData(ts){return new Date(ts).toLocaleDateString("pt-BR")+" às "+new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
+function mostrar(id){["home","editor-view"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+
+function novaTentativa(canal){return {canal:canal||"whatsapp",quando:"",script:""};}
+function novaEtapa(nome){
+  return {id:uid("e"),nome:nome||"Nova etapa",dono:"",tempoMax:"",
+    objetivo:"",qualificacao:"",gatilho:"",nuncaSem:"",
+    acoes:[],cadencia:[novaTentativa("whatsapp"),novaTentativa("ligacao"),novaTentativa("whatsapp"),novaTentativa("ligacao")],
+    motivos:[],resgate:""};
+}
+function novoPlaybook(){
+  const hoje=new Date();
+  const iso=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  return {id:uid("p"),nome:"",empresa:"",data:iso,
+    etapas:ETAPAS_PADRAO.map(novaEtapa),
+    criadoEm:Date.now(),atualizadoEm:Date.now()};
+}
+function progressoEtapa(e){
+  const campos=[e.objetivo,e.qualificacao,e.gatilho,e.nuncaSem,e.dono,e.resgate];
+  let feitos=campos.filter(v=>String(v||"").trim()).length;
+  let total=campos.length+3;
+  if((e.acoes||[]).some(a=>String(a).trim()))feitos++;
+  if((e.motivos||[]).some(a=>String(a).trim()))feitos++;
+  if((e.cadencia||[]).some(t=>String(t.script||"").trim()))feitos++;
+  return Math.round(feitos/total*100);
+}
+function progressoPlaybook(p){
+  if(!p.etapas.length)return 0;
+  return Math.round(p.etapas.reduce((s,e)=>s+progressoEtapa(e),0)/p.etapas.length);
+}
+
+/* ---------- tela inicial ---------- */
+function renderSaved(){
+  const list=$("saved-list");list.innerHTML="";
+  const ordenados=[...playbooks].sort((a,b)=>b.atualizadoEm-a.atualizadoEm);
+  $("saved-empty").classList.toggle("hidden",ordenados.length>0);
+  $("continue-btn").classList.toggle("hidden",!atual());
+  ordenados.forEach(p=>{
+    const div=document.createElement("div");div.className="saved";
+    const sub=[p.empresa||"",p.etapas.length+" etapas",progressoPlaybook(p)+"% preenchido","atualizado em "+fmtData(p.atualizadoEm)].filter(Boolean).join(" · ");
+    div.innerHTML=`<div><b>${esc(nomePlaybook(p))}</b><div class="sub">${esc(sub)}</div></div>
+      <div class="ops"><button class="btn small" data-open="${p.id}">Abrir / editar</button>
+      <button class="btn small danger" data-del="${p.id}">Excluir</button></div>`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>abrir(b.dataset.open));
+  list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>excluir(b.dataset.del));
+}
+function excluir(id){
+  const p=playbooks.find(x=>x.id===id);if(!p)return;
+  if(!confirm("Excluir o playbook “"+nomePlaybook(p)+"”? Essa ação não tem volta."))return;
+  playbooks=playbooks.filter(x=>x.id!==id);
+  if(atualId===id)atualId=null;
+  persist();renderSaved();mostrar("home");
+}
+function abrir(id){
+  atualId=id;const p=atual();if(!p)return;
+  buildEditor(p);mostrar("editor-view");
+}
+function touch(){
+  const p=atual();if(!p)return;
+  p.atualizadoEm=Date.now();
+  clearTimeout(saveTimer);
+  $("saved-note").textContent="Salvando…";
+  saveTimer=setTimeout(()=>{persist();$("saved-note").textContent="Salvo automaticamente às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" neste aparelho.";},350);
+  updateWhats();
+}
+
+/* ---------- editor ---------- */
+function rotuloTentativa(cadencia,idx){
+  const canal=CANAIS.find(c=>c.id===cadencia[idx].canal)||CANAIS[4];
+  const n=cadencia.slice(0,idx+1).filter(t=>t.canal===cadencia[idx].canal).length;
+  return canal.prefixo+n;
+}
+function listaHTML(e,campo,ph){
+  const itens=e[campo]||[];
+  const lis=itens.map((texto,i)=>`<li class="item">
+      <input type="text" value="${esc(texto)}" data-lista="${campo}" data-idx="${i}" aria-label="Item">
+      <button type="button" class="remove" data-remove-lista="${campo}" data-idx="${i}" title="Remover item" aria-label="Remover item">×</button>
+    </li>`).join("");
+  return `${itens.length?`<ul class="itens">${lis}</ul>`:`<p class="sem-itens">Nenhum item ainda — adicione o primeiro abaixo.</p>`}
+    <div class="add-row"><input type="text" data-add-input="${campo}" placeholder="${esc(ph)}" aria-label="Novo item">
+    <button class="btn small" type="button" data-add-lista="${campo}">Adicionar</button></div>`;
+}
+function cadenciaHTML(e){
+  const tents=e.cadencia.map((t,i)=>{
+    const rotulo=rotuloTentativa(e.cadencia,i);
+    const opcoes=CANAIS.map(c=>`<option value="${c.id}"${c.id===t.canal?" selected":""}>${c.rotulo}</option>`).join("");
+    return `<div class="tentativa">
+      <div class="tent-top">
+        <span class="tent-badge${t.canal==="whatsapp"?" whats":""}">${rotulo}</span>
+        <select data-tent-canal="${i}" aria-label="Canal da tentativa ${i+1}">${opcoes}</select>
+        <button type="button" class="remove" data-remove-tent="${i}" title="Remover tentativa" aria-label="Remover tentativa">×</button>
+      </div>
+      <label>Quando</label>
+      <input type="text" data-tent-quando="${i}" value="${esc(t.quando)}" placeholder="Ex.: dia 0, até 15 min depois do lead entrar">
+      <label>Script</label>
+      <textarea data-tent-script="${i}" placeholder="Ex.: Oi, [nome], vi que você pediu informações. Posso te ligar agora ou prefere às 17h?">${esc(t.script)}</textarea>
+    </div>`;
+  }).join("");
+  return `${tents}
+    <div class="cadencia-ops">
+      <button class="btn small ghost" type="button" data-add-tent ${e.cadencia.length>=6?"disabled":""}>+ Tentativa</button>
+      <span class="cadencia-nota">${e.cadencia.length} de 3 a 6 tentativas · L = ligação, W = WhatsApp. Insistir com método não é ser chato: é ser profissional.</span>
+    </div>`;
+}
+function blocoHTML(e,num,classe,titulo,guia,corpo){
+  const chave=e.id+":"+num;
+  return `<div class="block ${classe}${fechados.has(chave)?" closed":""}" data-block="${num}">
+    <button type="button" class="block-head" data-toggle="${num}" aria-expanded="${fechados.has(chave)?"false":"true"}">
+      <span class="bnum">${num}</span><h3>${titulo}</h3><span class="chev">▾</span>
+    </button>
+    <div class="block-body"><p class="guia">${esc(guia)}</p>${corpo}</div>
+  </div>`;
+}
+function etapaHTML(e,idx,total){
+  const pct=progressoEtapa(e);
+  return `<article class="stage" id="stage-${e.id}" data-stage="${e.id}">
+    <div class="stage-head">
+      <div class="stage-num">${idx+1}</div>
+      <div class="stage-name"><input type="text" data-campo="nome" value="${esc(e.nome)}" placeholder="Nome da etapa" aria-label="Nome da etapa ${idx+1}"></div>
+      <div class="stage-ops">
+        <button type="button" class="icon-btn" data-move="-1" title="Mover etapa para a esquerda" aria-label="Mover etapa para a esquerda" ${idx===0?"disabled":""}>←</button>
+        <button type="button" class="icon-btn" data-move="1" title="Mover etapa para a direita" aria-label="Mover etapa para a direita" ${idx===total-1?"disabled":""}>→</button>
+        <button type="button" class="icon-btn" data-remove-stage title="Remover etapa" aria-label="Remover etapa">×</button>
+      </div>
+    </div>
+    <div class="stage-meta">
+      <div><label>Dono / responsável</label><input type="text" data-campo="dono" value="${esc(e.dono)}" placeholder="Ex.: Ana Flávia"></div>
+      <div><label>Tempo máximo na etapa</label><input type="text" data-campo="tempoMax" value="${esc(e.tempoMax)}" placeholder="Ex.: 2 dias úteis"></div>
+    </div>
+    <div class="stage-progress">
+      <div class="lbl"><span>Etapa preenchida</span><span data-pct>${pct}%</span></div>
+      <div class="bar"><i data-bar style="width:${pct}%"></i></div>
+    </div>
+    ${blocoHTML(e,1,"",'Objetivo e <em>qualificação</em>',
+      "Para que esta etapa existe — e o que precisa ser verdade sobre o cliente para ele estar nela?",
+      `<label>Objetivo da etapa</label>
+       <textarea data-campo="objetivo" placeholder="Ex.: entender se existe dor, orçamento e quem decide.">${esc(e.objetivo)}</textarea>
+       <label>Critérios de qualificação</label>
+       <textarea data-campo="qualificacao" placeholder="Ex.: fatura acima de X · decisor identificado · prazo de decisão definido (um critério por linha)">${esc(e.qualificacao)}</textarea>`)}
+    ${blocoHTML(e,2,"gatilho",'Gatilho de <em>passagem</em>',
+      "Qual é a regra objetiva para avançar? Sem o gatilho cumprido, não avança — é assim que não se queima etapa.",
+      `<label>Regra para avançar</label>
+       <textarea data-campo="gatilho" placeholder="Ex.: reunião agendada com data, hora e decisor confirmado no convite.">${esc(e.gatilho)}</textarea>
+       <label>Nunca avançar sem</label>
+       <input type="text" data-campo="nuncaSem" value="${esc(e.nuncaSem)}" placeholder="Ex.: sem saber quem assina">`)}
+    ${blocoHTML(e,3,"",'Principais <em>ações</em>',
+      "O que o dono da etapa faz, na prática, com cada oportunidade que entra aqui?",
+      listaHTML(e,"acoes","Ex.: registrar no CRM e enviar material de apoio"))}
+    ${blocoHTML(e,4,"",'Cadência de <em>contato</em>',
+      "Se o cliente não responder, qual é a sequência de tentativas — canal, momento e o que dizer em cada uma?",
+      cadenciaHTML(e))}
+    ${blocoHTML(e,5,"perda",'Perda e <em>motivos</em>',
+      "Quando esta etapa é dada como perdida — e quais motivos precisam ser registrados para o funil ensinar alguma coisa?",
+      `<label>Motivos de perda (registrar sempre)</label>
+       ${listaHTML(e,"motivos","Ex.: sem orçamento · sumiu · fechou com concorrente")}
+       <label>Resgate / quando desistir</label>
+       <textarea data-campo="resgate" placeholder="Ex.: após a última tentativa, vai para nutrição e volta em 30 dias; perdido só com motivo registrado.">${esc(e.resgate)}</textarea>`)}
+  </article>`;
+}
+function renderStrip(){
+  const p=atual();if(!p)return;
+  $("funil-strip").innerHTML=p.etapas.map((e,i)=>{
+    const pct=progressoEtapa(e);
+    return `<button type="button" class="chip" data-goto="${e.id}">
+      <div class="num">ETAPA ${i+1}</div>
+      <div class="nome">${esc(e.nome||"Sem nome")}</div>
+      <div class="pct">${pct}% preenchida${e.dono?" · "+esc(e.dono):""}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </button>`;
+  }).join("");
+  $("funil-strip").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{
+    const el=$("stage-"+b.dataset.goto);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start",inline:"center"});
+  });
+}
+function atualizarProgresso(e){
+  const el=$("stage-"+e.id);if(!el)return;
+  const pct=progressoEtapa(e);
+  const pctEl=el.querySelector("[data-pct]"),barEl=el.querySelector("[data-bar]");
+  if(pctEl)pctEl.textContent=pct+"%";
+  if(barEl)barEl.style.width=pct+"%";
+  renderStrip();
+}
+function renderBoard(manterScroll){
+  const p=atual();if(!p)return;
+  const board=$("board");
+  const scrollX=board.scrollLeft;
+  board.innerHTML=p.etapas.map((e,i)=>etapaHTML(e,i,p.etapas.length)).join("")+
+    `<button type="button" class="add-stage" id="add-stage">+ Adicionar etapa<br><span style="font-size:13px;font-weight:500">o funil é seu: monte do seu jeito</span></button>`;
+  if(manterScroll)board.scrollLeft=scrollX;
+  bindBoard();
+  renderStrip();
+}
+function buildEditor(p){
+  $("editor-title").innerHTML=p.nome.trim()?"Playbook <em>"+esc(p.nome.trim())+"</em>":'Playbook <em>Comercial</em>';
+  $("nome-funil").value=p.nome||"";
+  $("empresa").value=p.empresa||"";
+  $("data-playbook").value=p.data||"";
+  renderBoard(false);
+  updateWhats();
+}
+function bindBoard(){
+  const p=atual();if(!p)return;
+  $("add-stage").onclick=()=>{
+    p.etapas.push(novaEtapa(""));
+    touch();renderBoard(true);
+    const ultima=p.etapas[p.etapas.length-1];
+    const el=$("stage-"+ultima.id);
+    if(el){el.scrollIntoView({behavior:"smooth",block:"start",inline:"center"});
+      const input=el.querySelector('[data-campo="nome"]');if(input)input.focus();}
+  };
+  p.etapas.forEach(e=>{
+    const el=$("stage-"+e.id);if(!el)return;
+    el.querySelectorAll("[data-campo]").forEach(input=>{
+      input.addEventListener("input",()=>{
+        e[input.dataset.campo]=input.value;
+        touch();atualizarProgresso(e);
+      });
+    });
+    el.querySelectorAll("[data-toggle]").forEach(btn=>{
+      btn.onclick=()=>{
+        const chave=e.id+":"+btn.dataset.toggle;
+        const bloco=btn.closest(".block");
+        if(fechados.has(chave)){fechados.delete(chave);bloco.classList.remove("closed");btn.setAttribute("aria-expanded","true");}
+        else{fechados.add(chave);bloco.classList.add("closed");btn.setAttribute("aria-expanded","false");}
+      };
+    });
+    el.querySelectorAll("[data-move]").forEach(btn=>{
+      btn.onclick=()=>{
+        const i=p.etapas.indexOf(e),j=i+Number(btn.dataset.move);
+        if(j<0||j>=p.etapas.length)return;
+        const tmp=p.etapas[i];p.etapas[i]=p.etapas[j];p.etapas[j]=tmp;
+        touch();renderBoard(true);
+      };
+    });
+    const removeBtn=el.querySelector("[data-remove-stage]");
+    if(removeBtn)removeBtn.onclick=()=>{
+      if(p.etapas.length<=1){alert("O funil precisa de pelo menos uma etapa.");return;}
+      if(!confirm("Remover a etapa “"+(e.nome||"sem nome")+"” e tudo que foi preenchido nela?"))return;
+      p.etapas=p.etapas.filter(x=>x.id!==e.id);
+      touch();renderBoard(true);
+    };
+    /* listas: ações e motivos */
+    el.querySelectorAll("[data-lista]").forEach(input=>{
+      input.addEventListener("input",()=>{
+        e[input.dataset.lista][Number(input.dataset.idx)]=input.value;
+        touch();atualizarProgresso(e);
+      });
+    });
+    el.querySelectorAll("[data-remove-lista]").forEach(btn=>{
+      btn.onclick=()=>{
+        e[btn.dataset.removeLista].splice(Number(btn.dataset.idx),1);
+        touch();renderBoard(true);
+      };
+    });
+    el.querySelectorAll("[data-add-lista]").forEach(btn=>{
+      const campo=btn.dataset.addLista;
+      const input=el.querySelector(`[data-add-input="${campo}"]`);
+      const adicionar=()=>{
+        const texto=input.value.trim();
+        if(!texto){input.focus();return;}
+        e[campo].push(texto);
+        touch();renderBoard(true);
+        const novoEl=$("stage-"+e.id);
+        const novoInput=novoEl?novoEl.querySelector(`[data-add-input="${campo}"]`):null;
+        if(novoInput)novoInput.focus();
+      };
+      btn.onclick=adicionar;
+      input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();adicionar();}});
+    });
+    /* cadência */
+    el.querySelectorAll("[data-tent-canal]").forEach(sel=>{
+      sel.onchange=()=>{e.cadencia[Number(sel.dataset.tentCanal)].canal=sel.value;touch();renderBoard(true);};
+    });
+    el.querySelectorAll("[data-tent-quando]").forEach(input=>{
+      input.addEventListener("input",()=>{e.cadencia[Number(input.dataset.tentQuando)].quando=input.value;touch();});
+    });
+    el.querySelectorAll("[data-tent-script]").forEach(input=>{
+      input.addEventListener("input",()=>{e.cadencia[Number(input.dataset.tentScript)].script=input.value;touch();atualizarProgresso(e);});
+    });
+    el.querySelectorAll("[data-remove-tent]").forEach(btn=>{
+      btn.onclick=()=>{
+        if(e.cadencia.length<=3){alert("A cadência precisa de pelo menos 3 tentativas. Uma tentativa só não é cadência, é sorte.");return;}
+        e.cadencia.splice(Number(btn.dataset.removeTent),1);
+        touch();renderBoard(true);
+      };
+    });
+    const addTent=el.querySelector("[data-add-tent]");
+    if(addTent)addTent.onclick=()=>{
+      if(e.cadencia.length>=6)return;
+      e.cadencia.push(novaTentativa(e.cadencia.length%2?"ligacao":"whatsapp"));
+      touch();renderBoard(true);
+    };
+  });
+}
+
+/* ---------- WhatsApp ---------- */
+function resumoWhats(p){
+  const linhas=["Playbook Comercial — Mundo Empreendedor"];
+  linhas.push("Funil: "+nomePlaybook(p)+(p.empresa?" · "+p.empresa:""));
+  if(p.data){
+    const partes=p.data.split("-");
+    if(partes.length===3)linhas.push("Data: "+partes[2]+"/"+partes[1]+"/"+partes[0]);
+  }
+  linhas.push("Etapas: "+p.etapas.map(e=>e.nome||"sem nome").join(" → "));
+  p.etapas.forEach((e,i)=>{
+    const detalhe=[];
+    if(e.dono)detalhe.push("dono: "+e.dono);
+    if(e.tempoMax)detalhe.push("máx. "+e.tempoMax);
+    detalhe.push("cadência de "+e.cadencia.length+" tentativas ("+e.cadencia.map((t,j)=>rotuloTentativa(e.cadencia,j)).join(", ")+")");
+    linhas.push((i+1)+". "+(e.nome||"Etapa sem nome")+" — "+detalhe.join(" · "));
+    if(String(e.objetivo||"").trim())linhas.push("   Objetivo: "+String(e.objetivo).trim().slice(0,180));
+    if(String(e.gatilho||"").trim())linhas.push("   Gatilho de passagem: "+String(e.gatilho).trim().slice(0,180));
+    const motivos=(e.motivos||[]).filter(m=>String(m).trim());
+    if(motivos.length)linhas.push("   Motivos de perda: "+motivos.join("; ").slice(0,180));
+  });
+  linhas.push("Playbook completo no PDF.");
+  return linhas.join("\n");
+}
+function updateWhats(){
+  const p=atual();if(!p)return;
+  $("whats-btn").href="https://wa.me/?text="+encodeURIComponent(resumoWhats(p));
+}
+
+/* ---------- impressão ---------- */
+function expandirTextareas(){
+  document.querySelectorAll("#board textarea").forEach(t=>{
+    t.dataset.alturaAnterior=t.style.height||"";
+    t.style.height="auto";
+    t.style.height=(t.scrollHeight+4)+"px";
+  });
+}
+function restaurarTextareas(){
+  document.querySelectorAll("#board textarea").forEach(t=>{
+    t.style.height=t.dataset.alturaAnterior||"";
+  });
+}
+window.addEventListener("beforeprint",expandirTextareas);
+window.addEventListener("afterprint",restaurarTextareas);
+
+/* ---------- ligações gerais ---------- */
+$("new-btn").onclick=()=>{const p=novoPlaybook();playbooks.push(p);persist();abrir(p.id);};
+$("continue-btn").onclick=()=>{if(atual())abrir(atualId);};
+$("back-home").onclick=()=>{persist();renderSaved();mostrar("home");};
+$("delete-current").onclick=()=>{if(atualId)excluir(atualId);};
+$("pdf-btn").onclick=()=>{expandirTextareas();window.print();setTimeout(restaurarTextareas,500);};
+const ligaMeta=(id,campo)=>{
+  $(id).addEventListener("input",()=>{
+    const p=atual();if(!p)return;
+    p[campo]=$(id).value;
+    if(campo==="nome")$("editor-title").innerHTML=p.nome.trim()?"Playbook <em>"+esc(p.nome.trim())+"</em>":'Playbook <em>Comercial</em>';
+    touch();
+  });
+};
+ligaMeta("nome-funil","nome");
+ligaMeta("empresa","empresa");
+ligaMeta("data-playbook","data");
+renderSaved();
+</script>
+</body>
+</html>
